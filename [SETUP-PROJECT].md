@@ -4,7 +4,7 @@
 
 ## :key: Environment variables
 
-Create a `.env` and `.env.local` file at the root of the project and declare the following variables.  
+Create a `.env` file at the root of the project and `.env.local` in the **app folder**, then declare the following variables.  
 *(Ask a project admin for sensitive informations).*
 
 ```
