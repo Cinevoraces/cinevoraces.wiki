@@ -142,16 +142,19 @@ rm list.log
 ```
 ## 3 - TL:DR - Final script to perform the regular backups with 2 different saving locations
 ```zsh
-source cinevoraces/.env && cd cinevoraces/data/backups && today=`date +%Y-%m-%d.%H:%M:%S` &&  docker exec cinevoraces_postgres_1 pg_dump -U ${POSTGRES_USER} -F c ${POSTGRES_DB} -v -Z 9  > backup_$today
+#!/bin/bash
+# -*- ENCODING: UTF-8 -*-
+
+source cinevoraces/.env && cd cinevoraces/data/backups && today=`date +%Y-%m-%d.%H:%M:%S` &&  docker exec postgres pg_dump -U ${POSTGRES_USER} -F c ${POSTGRES_DB} -v -Z 9  > backup_$today
 echo 'Backup done'
 path=cinevoraces/data/backups/backup_$today
 echo "The path for the backup is ${path}"
 cd ~ && ./gdrive upload -p 1hsYajdLcGhAHKx0qNb-2FGvAwD978Zzd $path
 echo 'Backup uploaded on Google Drive'
-./gdrive list --query " '1hsYajdLcGhAHKx0qNb-2FGvAwD978Zzd' in parents" > backups_list.out
-echo 'List of backups saved in backups_list.out'
-echo 'Number of remote backups: '$(wc -l backups_list.out | cut -d " " -f1)
-if [ $(wc -l backups_list.out | cut -d " " -f1) -lt 11 ]
+./gdrive list --query " '1hsYajdLcGhAHKx0qNb-2FGvAwD978Zzd' in parents" > backups_list.txt
+echo 'List of backups saved in backups_list.txt : '
+echo 'Number of remote backups: '$(wc -l backups_list.txt | cut -d " " -f1)
+if [ $(wc -l backups_list.txt | cut -d " " -f1) -lt 11 ]
   then
     echo 'Less than 10 backups saved, keeping previous backups.'
   else
@@ -165,7 +168,7 @@ if [ $(wc -l backups_list.out | cut -d " " -f1) -lt 11 ]
     rm list.log
     echo 'Oldest backup removed from drive'
 fi
-rm backups_list.out
+rm backups_list.txt
 ```
 
 Create a .sh file to launch all these commands just loading the file
