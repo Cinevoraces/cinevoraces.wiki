@@ -14,7 +14,7 @@ pg_dump --table=<tableName> --data-only --column-inserts cinevoraces > bak.<tabl
 ### A - Create postgreSQL databases backups
 ```zsh
 # Creating a backup
-source cinevoraces/.env && cd cinevoraces/data/backups && today=`date +%Y-%m-%d.%H:%M:%S` &&  docker exec cinevoraces_postgres_1 pg_dump -U ${DB_USER} -F c ${DB_NAME} -v -Z 9  > backup_$today
+source cinevoraces/.env && cd cinevoraces/data/backups && today=`date +%Y-%m-%d.%H:%M:%S` &&  docker exec cinevoraces_postgres_1 pg_dump -U ${POSTGRES_USER} -F c ${POSTGRES_DB} -v -Z 9  > backup_$today
 ```
 [Official documentation - pg_dump](https://docs.postgresql.fr/10/app-pgdump.html)
 ### B - Deleting the oldest backup
