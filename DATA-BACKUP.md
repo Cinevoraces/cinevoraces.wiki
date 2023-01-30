@@ -142,7 +142,7 @@ rm list.log
 ```
 ## 3 - TL:DR - Final script to perform the regular backups with 2 different saving locations
 ```zsh
-source cinevoraces/.env && cd cinevoraces/data/backups && today=`date +%Y-%m-%d.%H:%M:%S` &&  docker exec cinevoraces_postgres_1 pg_dump -U ${DB_USER} -F c ${DB_NAME} -v -Z 9  > backup_$today
+source cinevoraces/.env && cd cinevoraces/data/backups && today=`date +%Y-%m-%d.%H:%M:%S` &&  docker exec cinevoraces_postgres_1 pg_dump -U ${POSTGRES_USER} -F c ${POSTGRES_DB} -v -Z 9  > backup_$today
 echo 'Backup done'
 path=cinevoraces/data/backups/backup_$today
 echo "The path for the backup is ${path}"
@@ -189,7 +189,7 @@ To launch a script each day at 3:00
 [Official documentation - pg_restore](https://docs.postgresql.fr/10/app-pgrestore.html)
 Example :
 ```zsh
-docker exec cinevoraces_postgres_1 pg_restore -c -U ${DB_USER} -d ${DB_NAME} backups/backup_2022-09-27.09:32:22 -v
+docker exec cinevoraces_postgres_1 pg_restore -c -U ${POSTGRES_USER} -d ${POSTGRES_DB} backups/backup_2022-09-27.09:32:22 -v
 ```
 
 Specifically for a back done with a differrent owner the commande --no-owner allow to ignore the owner pointed at in the backup :
