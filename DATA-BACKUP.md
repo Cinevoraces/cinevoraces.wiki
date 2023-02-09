@@ -7,6 +7,10 @@ Save data in .sql files using cmd
 ```
 pg_dump --table=<tableName> --data-only --column-inserts cinevoraces > bak.<tableName>.sql --username=<tableUserName>
 ```
+Save a full backup from docker container
+```
+docker exec postgres pg_dump -U cinevoraces cinevoraces -F t -f /cinevoraces.tar && docker cp postgres:/cinevoraces.tar <host_location>
+```
 
 # Regular db backups : how to make then and export them to an external cloud solution
 
