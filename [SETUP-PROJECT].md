@@ -10,12 +10,12 @@ Create a `.env` file at the root of the project and `.env.local` in the **app fo
 ```
 # ENV
 POSTGRES_PASSWORD=
-POSTGRES_USER=
-POSTGRES_DB=
+POSTGRES_USER=cinevoraces
+POSTGRES_DB=cinevoraces
 POSTGRES_URL=
-POSTGRES_HOST=
+POSTGRES_HOST=postgres
 POSTGRES_PORT=5432
-PGADMIN_DEFAULT_EMAIL=
+PGADMIN_DEFAULT_EMAIL=cinevoraces@gmail.com
 PGADMIN_DEFAULT_PASSWORD=
 
 CLOUDINARY_URL=
