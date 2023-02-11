@@ -5,12 +5,9 @@
 ## :biking_woman: Database
 Ask for database developpment backup file to a project Admin.
 - **Lead Front:** [Julien-Goletto](https://github.com/Julien-Goletto)
-- **Lead Back:** [BenoitSafari](https://github.com/BenoitSafari)
-Extract files in your project folder, your project folder should look like screenshot below:  
+- **Lead Back:** [BenoitSafari](https://github.com/BenoitSafari)  
 
-![image](https://user-images.githubusercontent.com/88612813/218273191-d84fc557-b2c8-4d63-a050-c02efb8a5fd1.png)
-
-Then execute the following scripts:
+Put the `.tar` file a project root, then execute the following scripts:
 - `npm run unix-install` || `npm run win-install`
 - `npm run dev-build`
 - `npm run restore-db`
