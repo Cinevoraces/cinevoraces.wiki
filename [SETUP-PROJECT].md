@@ -12,6 +12,8 @@ Put the `.tar` file a project root, then execute the following scripts:
 - `npm run dev-build`
 - `npm run restore-db`
 
+The default password for test users is `Cinevoraces2022!`
+
 ## :key: Environment variables
 
 Create a `.env` file at the root of the project and `.env.local` in the **app folder**, then declare the following variables.  
