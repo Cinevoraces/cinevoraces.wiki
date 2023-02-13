@@ -1,4 +1,5 @@
 ## :hammer: Project dependencies
+- **Linux / Mac / WSL**
 - **Docker** - https://www.docker.com/
 - **Node 18.x.x**
 
@@ -7,12 +8,10 @@ Ask for database developpment backup file to a project Admin.
 - **Lead Front:** [Julien-Goletto](https://github.com/Julien-Goletto)
 - **Lead Back:** [BenoitSafari](https://github.com/BenoitSafari)  
 
-Put the `.tar` file a project root, then execute the following scripts:
-- `npm run unix-install` || `npm run win-install`
+Extract **database_public.tar** and **database.tar** to project root, then execute the following scripts:
+- `npm run install`
 - `npm run dev-build`
 - `npm run restore-db`
-
-The default password for test users is `Cinevoraces2022!`
 
 ## :key: Environment variables
 
@@ -60,3 +59,7 @@ DISCORD_INVITE_URL=
 NEXT_SHARP_PATH=/tmp/node_modules/sharp
 
 ```
+
+## Notes
+- The default password for test users is `Cinevoraces2022!`
+- Use `npm run dump-db` to backup your container datas (DB + Public files)
