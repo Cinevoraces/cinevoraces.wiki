@@ -1,7 +1,7 @@
 # Virtualization server for production environment
 Current configuration: OVH VPS, monocore, 2Go RAM, 40Go SSD NVMe
 
-##Debian image
+## Debian image
 [Debian images](https://www.debian.org/distrib/index.fr.html)
 
 ## Select a virtualization tool depending on your OS
