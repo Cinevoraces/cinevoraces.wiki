@@ -11,6 +11,7 @@ Current configuration: OVH VPS, monocore, 2Go RAM, 40Go SSD NVMe
 
 ### MacOS / Linux :
 [UTM](https://mac.getutm.app/)
+
 Note: After several tries, VirtualBox beta version (7.0) is compatible with Apple Silicon chips, but seems to be not fully supported, depending on the image we want to use (16/02/2023).
 I tested it with versions arm64 - amd64 et x86.
 That explained why I switched to UTM, which is fully supported.
