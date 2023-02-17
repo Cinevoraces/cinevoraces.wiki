@@ -49,6 +49,14 @@ echo \
 apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
+Optionnal :
+Docker libraries install may fail, due to GPG /permission error and result in messages like `lib has no package susceptible to be installed` / `package has no available version` etc...
+Add this step before relaunching docker packages install :
+```
+chmod a+r /etc/apt/keyrings/docker.gpg
+apt-get update
+```
+
 Recommended test when the setting phase is over :
 ```
 docker run hello-world
