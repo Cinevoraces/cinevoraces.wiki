@@ -20,7 +20,7 @@ That explained why I switched to UTM, which is fully supported.
 Depending on the tool you use you may activate an "advanced" network configuration.
 In my case NAT didn't work, I had to switch to bridge.
 
-Find out the public IP of your VM is with ``ìp a``` and seek for `inet 192.XXX.X.XX`
+Find out the public IP of your VM is with ```ip a``` and seek for `inet 192.XXX.X.XX`
 This is the IP you will use for ssh connection and to reach the served HTML pages later.
 
 ## SSH connection to GitHub
