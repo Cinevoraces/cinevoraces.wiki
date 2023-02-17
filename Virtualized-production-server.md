@@ -62,4 +62,7 @@ Recommended test when the setting phase is over :
 docker run hello-world
 ```
 
+## Restore latest application data from production
+Don't forget to install gdrive API to grab files from Google Drive.
+[Import data backups](https://github.com/Cinevoraces/cinevoraces/wiki/DATA-BACKUP)
 
