@@ -66,3 +66,7 @@ docker run hello-world
 Don't forget to install gdrive API to grab files from Google Drive.
 [Import data backups](https://github.com/Cinevoraces/cinevoraces/wiki/DATA-BACKUP)
 
+## Import both .env and .env.local from drive
+
+## Build and rebuild with test labeled commands build-test rebuild-test
+
