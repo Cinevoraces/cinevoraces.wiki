@@ -204,6 +204,21 @@ Specifically for a back done with a differrent owner the commande --no-owner all
 docker exec cinevoraces_postgres_1 pg_restore -c --no-owner -U ${DB_USER} -d ${DB_NAME} backups/backup_file -v
 ```
 
+## Issue concerning the use of gdrive third party tool
+Since December 2022, the authentication phase appears to be broken.
+As the lib isn't maintained since May 2021, a community solution has been provided :
+[GH Issue](https://github.com/prasmussen/gdrive/issues/663)
+
+[Modified archives](https://github.com/BugCode1/gdrive/releases/tag/2.1.2)
+
+Follow the normal instruction and as the developper says :
+Fix 400 invalid request error - temporary
+
+_just copy the verification code (****** - for example) from this url after redirecting_
+_http://localhost:1/?state=state&code=******&scope=https://www.googleapis.com/auth/drive_
+
+
+
 ## (Old) - Restore Database backup for Heroku hosting specifically
 ### Import from Heroku db
 
