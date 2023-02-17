@@ -33,9 +33,9 @@ This is the IP you will use for ssh connection and to reach the served HTML page
 as SU :
 ```
 apt-get update
-apt-get install \
-  nodejs \
-  npm \
+curl -fsSL https://deb.nodesource.com/setup_18.x | bash - &&\
+apt-get install -y nodejs\
+&& apt-get install \
   git \
   curl \
   ca-certificates \
