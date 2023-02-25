@@ -229,3 +229,13 @@ Use the command :
 ```
 pg_restore -U vrrvgmztjptfrg -d cinevoraces /data/cinevoraces_backup
 ```
+
+# à maj d'urgence
+
+## Script de restauration
+
+source .env && cd data/backups
+tar -xvf ./backup_a_restaurer.tar
+docker cp .backup_a_restaurer/public api:/api
+docker exec postgres pg_restore -c --no-owner -U ${DB_USER} -d ${DB_NAME} data/backup_a_restaurer/database_backup_a_restaurer -v
+rm -rf backup_a_restaurer
