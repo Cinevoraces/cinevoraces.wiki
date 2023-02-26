@@ -204,7 +204,9 @@ To launch a script each day at 3:00
 ```
 **Important** : Do not put extensions such as .sh. It prevents cron from executing the scripts !!
 
-## 5 - Restore the db from a backup
+# Restore the db from an existing backup
+
+## 1 - Using the restore command from pg
 [Official documentation - pg_restore](https://docs.postgresql.fr/10/app-pgrestore.html)
 Example :
 ```zsh
@@ -216,8 +218,35 @@ Specifically for a back done with a differrent owner the commande --no-owner all
 docker exec cinevoraces_postgres_1 pg_restore -c --no-owner -U ${DB_USER} -d ${DB_NAME} backups/backup_file -v
 ```
 
-## 6 - 
-## Issue concerning the use of gdrive third party tool
+## 2 - Copying api/public files content is also needed, with a similar process shown in the backup documentation part
+
+```zsh
+docker cp ./folder/folder_to_copy container:/destination_folder/copied_folder
+```
+
+## 3 - TLDR; Final script
+
+This script needs user input to precise which backup needs to be restored.
+
+```zsh
+#!/bin/bash
+# -*- ENCODING: UTF-8 -*-
+
+echo 'Please enter a backup name, without the .tar extension. The tar archive must be placed inside data/backups folder, on host.'
+read
+source .env && cd data/backups
+echo "Unzipping backup archive..."
+tar -xvf ./$REPLY.tar 
+echo "Copying api/public backup folder into container..."
+docker cp .$REPLY/public api:/api
+echo "Restoring backup database..."
+docker exec postgres pg_restore -c --no-owner -v -U ${POSTGRES_USER} -d ${POSTGRES_DB} data/backups/$REPLY/database_$REPLY
+echo "Deleting unzipped backup folder"
+rm -rf $REPLY
+echo 'Backup restore achieved.'
+```
+
+# Issue concerning the use of gdrive third party tool
 Since December 2022, the authentication phase appears to be broken.
 As the lib isn't maintained since May 2021, a community solution has been provided :
 [GH Issue](https://github.com/prasmussen/gdrive/issues/663)
@@ -229,7 +258,6 @@ Fix 400 invalid request error - temporary
 
 _just copy the verification code (****** - for example) from this url after redirecting_
 _http://localhost:1/?state=state&code=******&scope=https://www.googleapis.com/auth/drive_
-
 
 
 ## (Old) - Restore Database backup for Heroku hosting specifically
