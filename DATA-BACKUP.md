@@ -144,6 +144,12 @@ oldest_backup_id=$(sed -e '1d' -e '1p' list.log)
 # Removing the list.log file
 rm list.log
 ```
+With the introduction of public files, backups need to save api/public folder as well as the database dump.
+With the use of named volumes, an extra manipulation is needed with the command :
+```zsh
+docker cp container:/folder/folder_to_copy ./destination_folder/copied_folder
+```
+
 ## 3 - TL:DR - Final script to perform the regular backups with 2 different saving locations
 ```zsh
 #!/bin/bash
@@ -187,7 +193,7 @@ Do not forget to make it executable with :
 chmod +x backup
 ```
 
-## 5 - Automatization with crontab
+## 4 - Automatization with crontab
 Enter cron scheduled jobs :
 ```zsh
 crontab -e
@@ -198,7 +204,7 @@ To launch a script each day at 3:00
 ```
 **Important** : Do not put extensions such as .sh. It prevents cron from executing the scripts !!
 
-## 6 - Restore the db from a backup
+## 5 - Restore the db from a backup
 [Official documentation - pg_restore](https://docs.postgresql.fr/10/app-pgrestore.html)
 Example :
 ```zsh
@@ -210,6 +216,7 @@ Specifically for a back done with a differrent owner the commande --no-owner all
 docker exec cinevoraces_postgres_1 pg_restore -c --no-owner -U ${DB_USER} -d ${DB_NAME} backups/backup_file -v
 ```
 
+## 6 - 
 ## Issue concerning the use of gdrive third party tool
 Since December 2022, the authentication phase appears to be broken.
 As the lib isn't maintained since May 2021, a community solution has been provided :
