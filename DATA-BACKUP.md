@@ -39,9 +39,14 @@ Unzip it
 ```zsh
 tar -xvf archive
 ```
+Don't forget to move it into binaries (may need sudo) :
+```zsh
+mv gdrive /usr/local/bin/
+```
+
 Authentication step
 ```zsh
-./gdrive about
+gdrive about
 ```
 Just C/C the auth key shown at the URL pointed out.
 
@@ -120,13 +125,13 @@ Syncing option may be ressource consumming and may not be recommended at this ti
 
 In this example, gdrive is installed in debian directory. To use it, you must call it by :
 ```zsh
-./gdrive <command>
+gdrive <command>
 ```
 ### B - Getting ID from the storage folder on Google drive
 
 First recover Backups folder elements list ID :
 ```zsh
-./gdrive list
+gdrive list
 ```
 ### C - Use it to upload backups in it :
 
@@ -136,11 +141,11 @@ First recover Backups folder elements list ID :
 ### D - Delete the oldest backup to get some room in drive folder
 ```zsh
 # Save backups ids in a log file
-./gdrive list -q "'1hsYajdLcGhAHKx0qNb-2FGvAwD978Zzd' in parents" --order "createdTime asc" | sed -rn 's/([0-9A-Za-z_\-]+)\s.*/\1/p' > list.log
+gdrive list -q "'1hsYajdLcGhAHKx0qNb-2FGvAwD978Zzd' in parents" --order "createdTime asc" | sed -rn 's/([0-9A-Za-z_\-]+)\s.*/\1/p' > list.log
 # Scrapping the oldest one
 oldest_backup_id=$(sed -e '1d' -e '1p' list.log)
 # Removing it
-./gdrive delete $oldest_backup_id
+gdrive delete $oldest_backup_id
 # Removing the list.log file
 rm list.log
 ```
