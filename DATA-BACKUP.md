@@ -149,13 +149,18 @@ rm list.log
 #!/bin/bash
 # -*- ENCODING: UTF-8 -*-
 
-source cinevoraces/.env && cd cinevoraces/data/backups && today=`date +%Y-%m-%d.%H:%M:%S` &&  docker exec postgres pg_dump -U ${POSTGRES_USER} -F c ${POSTGRES_DB} -v -Z 9  > backup_$today
+source .env && cd data/backups && today=`date +%Y-%m-%d.%H:%M:%S` \
+&& mkdir backup_$today \
+&& docker exec postgres pg_dump -U ${POSTGRES_USER} -F c ${POSTGRES_DB} -v -Z 9  > backup_$today/database_backup_$today \
+&& docker cp api:/api/public ./backup_$today/public \
+&& tar -cvf ./backup_$today.tar ./backup_$today \
+&& rm -rf ./backup_$today
 echo 'Backup done'
-path=cinevoraces/data/backups/backup_$today
+path=./backup_$today.tar
 echo "The path for the backup is ${path}"
-cd ~ && ./gdrive upload -p 1hsYajdLcGhAHKx0qNb-2FGvAwD978Zzd $path
+gdrive upload -p 1hsYajdLcGhAHKx0qNb-2FGvAwD978Zzd $path
 echo 'Backup uploaded on Google Drive'
-./gdrive list --query " '1hsYajdLcGhAHKx0qNb-2FGvAwD978Zzd' in parents" > backups_list.txt
+gdrive list --query " '1hsYajdLcGhAHKx0qNb-2FGvAwD978Zzd' in parents" > backups_list.txt
 echo 'List of backups saved in backups_list.txt : '
 echo 'Number of remote backups: '$(wc -l backups_list.txt | cut -d " " -f1)
 if [ $(wc -l backups_list.txt | cut -d " " -f1) -lt 11 ]
@@ -163,22 +168,23 @@ if [ $(wc -l backups_list.txt | cut -d " " -f1) -lt 11 ]
     echo 'Less than 10 backups saved, keeping previous backups.'
   else
     echo '10 backups already saved, deletion needed.'
-    rm "cinevoraces/data/backups/$(ls -t cinevoraces/data/backups | tail -1)"
+    rm "./$(ls -t ./ | tail -1)"
     echo 'Oldest backup deleted locally'
-    ./gdrive list -q "'1hsYajdLcGhAHKx0qNb-2FGvAwD978Zzd' in parents" --order "createdTime asc" | sed -rn 's/([0-9A-Za-z_\-]+)\s.*/\1/p' > list.log
+    gdrive list -q "'1hsYajdLcGhAHKx0qNb-2FGvAwD978Zzd' in parents" --order "createdTime asc" | sed -rn 's/([0-9A-Za-z_\-]+)\s.*/\1/p' > list.log
     oldest_backup_id=$(sed -n '2p' list.log)
     echo $oldest_backup_id
-    ./gdrive delete $oldest_backup_id
+    gdrive delete $oldest_backup_id
     rm list.log
     echo 'Oldest backup removed from drive'
 fi
 rm backups_list.txt
+echo 'Backup procedure achieved.'
 ```
 
-Create a .sh file to launch all these commands just loading the file
+Create an executable file to launch all these commands just loading the file
 Do not forget to make it executable with :
 ```zsh
-chmod +x backup.sh
+chmod +x backup
 ```
 
 ## 5 - Automatization with crontab
@@ -188,9 +194,9 @@ crontab -e
 ```
 To launch a script each day at 3:00
 ```bash
-00 3 * * * ~/script
+00 3 * * * cd cinevoraces && ./backup
 ```
-**Important** : Do not put extensions such as .sh. It prevents cron from executing the script !!
+**Important** : Do not put extensions such as .sh. It prevents cron from executing the scripts !!
 
 ## 6 - Restore the db from a backup
 [Official documentation - pg_restore](https://docs.postgresql.fr/10/app-pgrestore.html)
