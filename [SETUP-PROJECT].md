@@ -5,7 +5,7 @@
 
 ## :biking_woman: Database
 Ask for database developpment backup file to a project Admin.
-- **Lead Front:** [Julien-Goletto](https://github.com/Julien-Goletto)
+- **Lead Front & devops :** [Julien-Goletto](https://github.com/Julien-Goletto)
 - **Lead Back:** [BenoitSafari](https://github.com/BenoitSafari)  
 
 Extract **database_public.tar** and **database.tar** to project root, then execute the following scripts:
@@ -63,3 +63,4 @@ NEXT_SHARP_PATH=/tmp/node_modules/sharp
 ## Notes
 - The default password for test users is `Cinevoraces2022!`
 - Use `npm run dump-db` to backup your container datas (DB + Public files)
+- Use `npm run restore-db` to restore a backup archive you previously copied inside data/backups. A prompt will ask you the name of the archive, just omit the .tar extension.
