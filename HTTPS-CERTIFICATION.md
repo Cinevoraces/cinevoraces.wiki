@@ -113,6 +113,7 @@ All request on 80 port, /.well-known/acme-challenge/ excepted are redirected to 
 docker-compose run --rm  certbot certonly --webroot --webroot-path /var/www/certbot/ --dry-run -d cinevoraces.fr
 ```
 ### Updated Docker-compose configuration for nginx & adding certbot container
+```docker-compose.yml
   nginx:
     depends_on:
       - app
@@ -134,6 +135,7 @@ docker-compose run --rm  certbot certonly --webroot --webroot-path /var/www/cert
     volumes:
       - ./certbot/www/:/var/www/certbot/:rw
       - ./certbot/conf/:/etc/letsencrypt/:rw
+```
 ### First certificate :
 ```zsh
 docker-compose run --rm  certbot certonly --webroot --webroot-path /var/www/certbot/ -d cinevoraces.fr
