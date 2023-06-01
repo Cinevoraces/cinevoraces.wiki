@@ -138,7 +138,7 @@ docker-compose run --rm  certbot certonly --webroot --webroot-path /var/www/cert
 ```
 ### First certificate :
 ```zsh
-docker-compose run --rm  certbot certonly --webroot --webroot-path /var/www/certbot/ -d cinevoraces.fr
+docker-compose run --rm  certbot certonly --webroot --webroot-path /var/www/certbot/ -d cinevoraces.fr -d www.cinevoraces.fr
 ```
 ### Completed nginx configuration
 ```default.conf
